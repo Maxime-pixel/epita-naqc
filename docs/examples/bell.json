@@ -1,0 +1,28 @@
+{
+  "format": "naqc-schedule",
+  "version": 1,
+  "placement": [[0, 1], [1, 1]],
+  "ops": [
+    {"op": "rx", "start": 0.0, "duration": 0.26, "sites": [[6, 36], [12, 36]], "theta": 1.5707963267948966},
+    {"op": "aod_on", "start": 0.26, "duration": 150, "aod": "mov1", "x": [6, 12], "y": [36]},
+    {"op": "drop_tone", "start": 0.26, "duration": 150, "aod": "store", "axis": "y", "index": 1},
+    {"op": "drop_tone", "start": 0.26, "duration": 150, "aod": "ent", "axis": "x", "index": [2, 3]},
+    {"op": "move", "start": 150.26, "duration": 60.22, "aod": "mov1", "dx": 3, "dy": 0},
+    {"op": "move", "start": 210.48, "duration": 109.41, "aod": "mov1", "dx": 0, "dy": 18},
+    {"op": "sweep", "start": 319.89, "duration": 60.22, "aod": "mov1", "dx": [3, -1], "dy": [0.0]},
+    {"op": "move", "start": 380.11, "duration": 75.86, "aod": "mov1", "dx": 0, "dy": 6},
+    {"op": "add_tone", "start": 455.97, "duration": 150, "aod": "ent", "axis": "x", "at": [12, 14]},
+    {"op": "aod_off", "start": 455.97, "duration": 150, "aod": "mov1"},
+    {"op": "cz", "start": 605.97, "duration": 0.36},
+    {"op": "aod_on", "start": 606.33, "duration": 150, "aod": "mov1", "x": [12, 14], "y": [60]},
+    {"op": "drop_tone", "start": 606.33, "duration": 150, "aod": "ent", "axis": "x", "index": [2, 3]},
+    {"op": "drop_tone", "start": 606.33, "duration": 150, "aod": "read", "axis": "y", "index": 2},
+    {"op": "move", "start": 756.33, "duration": 75.86, "aod": "mov1", "dx": 0, "dy": -6},
+    {"op": "sweep", "start": 832.19, "duration": 79.86, "aod": "mov1", "dx": [3, 7], "dy": [0.0]},
+    {"op": "move", "start": 912.05, "duration": 135.24, "aod": "mov1", "dx": 0, "dy": -34},
+    {"op": "move", "start": 1047.29, "duration": 60.22, "aod": "mov1", "dx": -3, "dy": 0},
+    {"op": "add_tone", "start": 1107.51, "duration": 150, "aod": "read", "axis": "y", "at": 20},
+    {"op": "aod_off", "start": 1107.51, "duration": 150, "aod": "mov1"},
+    {"op": "measure", "start": 1257.51, "duration": 20000}
+  ]
+}

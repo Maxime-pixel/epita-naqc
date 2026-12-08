@@ -1,0 +1,17 @@
+[project]
+name = "naqc-eval"
+version = "0.1.0"
+description = "Validate neutral-atom schedules on the course server, simulate them locally and analyse the result"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mimiqcircuits>=0.32",
+    "mimiq-exaqt>=0.6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
