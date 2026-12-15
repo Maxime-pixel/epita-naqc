@@ -91,7 +91,8 @@ of atomdance, to start from when you build your own views.
 ## The competition
 
 The course server holds the benchmark circuits: `warmup` (what `docs/examples/bell.json` does, to try
-the competition before your compiler works), `bell`, `ghz4`, `ghz8` and `qft4`. Compile them and
+the competition before your compiler works), then 18 circuits after MQT Bench's, from a Bell pair to
+Grover search; `naqc_eval.benchmarks()` lists them. Compile them and
 submit your schedules: the server keeps one entry per student and benchmark, your latest schedule,
 and ranks everyone's. Only schedules checked at level 2 or 3 take part: level 2 is required, level 3
 is the bonus.

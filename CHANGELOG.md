@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.1 (2026-12-15)
+
+- The README points to `naqc_eval.benchmarks()` for the list of benchmarks.
+- CI mirrors `main` and the version tags to the public repository on GitHub.
+
 ## v0.1.0 (2026-12-15)
 
 - The course server, https://naqc-lessons.qperfect.io, is the default: `NAQC_SERVER` is only

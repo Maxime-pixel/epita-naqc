@@ -1,5 +1,34 @@
+stages:
+  - test
+  - mirror
+
 test:
+  stage: test
   image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
   script:
     - uv sync
     - uv run pytest -q
+
+# Once the tests pass, push main and the public version tags (vX.Y.Z, never vX.Y.Z-private) to
+# the public repository on GitHub. GITHUB_DEPLOY_KEY is a write deploy key of that repository only,
+# a protected variable: main and the v* tags are protected, so no other branch can read it.
+mirror:github:
+  stage: mirror
+  image: alpine:3.21
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+  variables:
+    GIT_DEPTH: 0                # GitHub needs the whole history the commit sits on
+  script:
+    - apk add --no-cache git openssh-client
+    - chmod 600 "$GITHUB_DEPLOY_KEY"
+    # GitHub's published host key, pinned (api.github.com/meta).
+    - echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > known_hosts
+    - export GIT_SSH_COMMAND="ssh -i $GITHUB_DEPLOY_KEY -o IdentitiesOnly=yes -o UserKnownHostsFile=$PWD/known_hosts"
+    - |
+      if [ -n "$CI_COMMIT_TAG" ]; then
+        git push git@github.com:Maxime-pixel/epita-naqc.git "refs/tags/$CI_COMMIT_TAG"
+      else
+        git push git@github.com:Maxime-pixel/epita-naqc.git "HEAD:refs/heads/main"
+      fi
