@@ -12,10 +12,10 @@ Each rule names the code the server reports when a schedule breaks it.
 | Rule | Code |
 |---|---|
 | Only the operations of the format exist; rotations take one angle. | refused before running |
-| `cz` acts on pairs within 3 µm, in the interaction zone only. | `operation.region`, `operation.distance.*` |
+| A schedule has at most 200 operations. | refused before running |
+| `cz` acts on pairs within 3 µm, sitting on interaction traps. | `operation.region`, `operation.distance.*` |
 | `measure` reads the readout zone only. | `image.outside_zone` |
-| Static AODs (`store`, `ent`, `read`) never move. | `motion.fixed` |
-| An AOD is not turned on while it is on, nor off while it is off. | `occ.*` |
+| An AOD is not turned on while it is on. | `occ.already_on` |
 | No atom is ever lost, for example by dropping a tone it sits on. | `occ.atom_lost` |
 | A rotation targets a site that holds an atom. | `operation.empty_site` |
 | Every operation lasts at least its machine time (below). | `timing.*`, `speed` |
@@ -27,7 +27,7 @@ Machine times, in µs:
 | `aod_on`, `aod_off`, `add_tone`, `drop_tone` | 150 |
 | `rx`, `ry`, `rz` by θ | \|θ\| / 2π |
 | `cz` | 0.35 |
-| `measure` | 20 000 |
+| `measure` | 500 |
 | `move`, `sweep` over d µm (the longest distance a spot travels) | 3 d (below) |
 
 A move follows a smooth S-shaped speed curve (constant jerk), whose peak speed is 1.5 times its
@@ -39,15 +39,18 @@ Level 1, plus:
 
 | Rule | Code |
 |---|---|
+| Two atoms stay at least 2 µm apart, at every instant of every move. | `keepout.atom_atom` |
 | Two lit spots, of any AODs, stay at least 2 µm apart. | `keepout.aodspot_aodspot` |
 | Two tones of one AOD stay at least 2 µm apart and never cross. | `tone_separation`, `tone_crossing` |
-| Tones stay between 0 and 75 µm. | `tone_range` |
-| Everything stays inside x 0–40, y 0–75. | `field_of_view` |
-| Two pairs entangled by the same `cz` pulse stay at least 6 µm apart. | `operation.isolation` |
+| Tones stay between 0 and 90 µm. | `tone_range` |
+| Everything stays inside x 0–56, y 0–90. | `field_of_view` |
+| Two pairs entangled by the same `cz` pulse stay at least 4 µm apart. | `operation.isolation` |
 | A `cz` pulse lights no atom it does not entangle (no lone atom in the interaction zone). | `operation.unaddressed` |
 
-The first rule is why the example drops the tones of the interaction slot before carrying atoms
-there, and adds them back to set the atoms down.
+The first rule is why the example steps between the storage columns before carrying atoms up or down:
+straight up a column, a carried atom would pass through the atoms waiting there. The two atoms of an
+interaction slot are exactly 2 µm apart, which is allowed. Slots are 4 µm apart, so every slot of a
+row can fire in the same pulse.
 
 ## Level 3: an aQCess-like machine
 

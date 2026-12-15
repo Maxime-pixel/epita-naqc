@@ -72,19 +72,18 @@ def format_report(results):
         out(f"  largest source: {worst}, {_share(log(budget[worst][1]) / log(total), 1)} of the total error")
 
     fidelity = hellinger(results.ideal, results.noisy)
-    floor = hellinger(results.ideal, results.ideal_repeat)
-    out(f"Simulation ({results.nsamples} shots per run, seed {results.seed})")
-    out(f"  {'fidelity ideal vs noisy':28} {fidelity:.4f}   (Hellinger fidelity of the outcome distributions)")
-    out(f"  {'sampling floor':28} {floor:.4f}   (ideal vs ideal, different seeds)")
-    if floor - fidelity <= 1 - floor:
-        out("  the noise effect is within sampling error: increase nsamples to measure it")
+    threshold = sampling_threshold(results.ideal, results.nsamples)
+    out(f"Simulation ({results.nsamples} noisy shots, seed {results.seed})")
+    out(f"  {'fidelity noisy vs ideal':28} {fidelity:.4f}   (Hellinger fidelity, noisy shots vs exact ideal)")
+    out(f"  {'sampling threshold':28} {threshold:.4f}   (a noiseless run reaches it 99% of the time)")
+    if fidelity >= threshold:
+        out("  within sampling noise: increase nsamples to measure the effect of noise")
     else:
-        out(f"  noise costs about {floor - fidelity:.4f} of fidelity beyond sampling error "
-            f"(sampling error shrinks as 1/sqrt(nsamples))")
-    out("  top outcomes                ideal     noisy")
-    for outcome in sorted(results.ideal | results.noisy, key=lambda k: -results.ideal[k] - results.noisy[k])[:8]:
-        out(f"    {outcome:24} {_share(results.ideal[outcome], results.nsamples):>8}  "
-            f"{_share(results.noisy[outcome], results.nsamples):>8}")
+        out("  lowered by the noise")
+    out("  top outcomes                ideal     noisy   (ideal: exact, from the state vector)")
+    ideal, noisy = results.ideal, results.noisy
+    for outcome in sorted(ideal.keys() | noisy.keys(), key=lambda k: (-ideal.get(k, 0), -noisy[k]))[:8]:
+        out(f"    {outcome:24} {_share(ideal.get(outcome, 0), 1):>8}  {_share(noisy[outcome], results.nsamples):>8}")
     return "\n".join(lines)
 
 
@@ -138,6 +137,22 @@ def error_budget(circuit):
         count, p = budget.get(source, (0, 1.0))
         budget[source] = (count + 1, p * (1 - params[0]))
     return budget
+
+
+def sampling_threshold(ideal, shots):
+    """The Hellinger fidelity a noiseless run of `shots` shots reaches 99% of the time (its 1st
+    percentile), from the exact ideal probabilities alone. For large shot counts,
+    8 shots (1 - sqrt(F)) follows a chi-squared law with k - 1 degrees of freedom, k the outcomes of
+    non-zero probability, so F = (1 - chi2_0.99(k - 1) / (8 shots))^2. The percentile uses the
+    Wilson-Hilferty approximation, as the Sunrise demo does."""
+    k = sum(1 for p in ideal.values() if p > 1e-12)
+    if k < 2:
+        return 1.0                       # one possible outcome: every run gets it
+    nu, z = k - 1, 2.3263                # z: the standard normal's 99th percentile
+    a = 2 / (9 * nu)
+    chi2 = nu * (1 - a + z * sqrt(a)) ** 3
+    x = 1 - chi2 / (8 * shots)
+    return x * x if x > 0 else 0.0
 
 
 def hellinger(first, second):

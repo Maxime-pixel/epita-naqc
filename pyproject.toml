@@ -4,9 +4,14 @@ version = "0.1.0"
 description = "Validate neutral-atom schedules on the course server, simulate them locally and analyse the result"
 readme = "README.md"
 requires-python = ">=3.10"
+# mimiqcircuits and mimiq-exaqt are pinned to the course server's versions (naqc-server's
+# pyproject.toml): with them, simulate() with the competition's shots and seed gives the server's
+# fidelity exactly. Keep both in step.
 dependencies = [
-    "mimiqcircuits>=0.32",
-    "mimiq-exaqt>=0.6",
+    "mimiqcircuits==0.32.0",
+    "mimiq-exaqt==0.6.0",
+    "numpy",
+    "atomdance>=1.0.2",
 ]
 
 [dependency-groups]

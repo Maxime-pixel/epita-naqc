@@ -21,6 +21,6 @@ What this means for a schedule:
 - Every CZ costs five times a rotation: remove the ones you can.
 - Every microsecond costs every qubit, working or waiting: overlap operations on different devices.
 - A move costs little by itself, but it takes time, and time costs every qubit.
-- The measurement takes 20 ms. Measure all qubits in one image when you can.
+- The measurement takes 500 µs, the longest operation. Measure all qubits in one image when you can.
 
 `naqc_eval.report` breaks the total error down by these sources.

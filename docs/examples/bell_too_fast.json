@@ -1,0 +1,190 @@
+{
+ "format": "naqc-schedule",
+ "version": 1,
+ "placement": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   0
+  ]
+ ],
+ "ops": [
+  {
+   "op": "rx",
+   "start": 0.0,
+   "duration": 0.25,
+   "sites": [
+    [
+     6.0,
+     36.0
+    ],
+    [
+     12.0,
+     36.0
+    ]
+   ],
+   "theta": 1.5707963267948966
+  },
+  {
+   "op": "aod_on",
+   "start": 0.25,
+   "duration": 150,
+   "aod": "mov1",
+   "x": [
+    6.0,
+    12.0
+   ],
+   "y": [
+    36.0
+   ]
+  },
+  {
+   "op": "sweep",
+   "start": 150.25,
+   "duration": 9.0,
+   "aod": "mov1",
+   "dx": [
+    3.0,
+    3.0
+   ],
+   "dy": [
+    0.0
+   ]
+  },
+  {
+   "op": "sweep",
+   "start": 159.25,
+   "duration": 126.0,
+   "aod": "mov1",
+   "dx": [
+    0.0,
+    0.0
+   ],
+   "dy": [
+    42.0
+   ]
+  },
+  {
+   "op": "sweep",
+   "start": 285.25,
+   "duration": 9.0,
+   "aod": "mov1",
+   "dx": [
+    3.0,
+    -1.0
+   ],
+   "dy": [
+    0.0
+   ]
+  },
+  {
+   "op": "aod_off",
+   "start": 294.25,
+   "duration": 150,
+   "aod": "mov1"
+  },
+  {
+   "op": "cz",
+   "start": 444.25,
+   "duration": 0.36
+  },
+  {
+   "op": "aod_on",
+   "start": 444.61,
+   "duration": 150,
+   "aod": "mov1",
+   "x": [
+    12.0,
+    14.0
+   ],
+   "y": [
+    78.0
+   ]
+  },
+  {
+   "op": "sweep",
+   "start": 594.61,
+   "duration": 9.0,
+   "aod": "mov1",
+   "dx": [
+    -3.0,
+    1.0
+   ],
+   "dy": [
+    0.0
+   ]
+  },
+  {
+   "op": "sweep",
+   "start": 603.61,
+   "duration": 126.0,
+   "aod": "mov1",
+   "dx": [
+    0.0,
+    0.0
+   ],
+   "dy": [
+    -42.0
+   ]
+  },
+  {
+   "op": "sweep",
+   "start": 729.61,
+   "duration": 9.0,
+   "aod": "mov1",
+   "dx": [
+    -3.0,
+    -3.0
+   ],
+   "dy": [
+    0.0
+   ]
+  },
+  {
+   "op": "aod_off",
+   "start": 738.61,
+   "duration": 150,
+   "aod": "mov1"
+  },
+  {
+   "op": "aod_on",
+   "start": 888.61,
+   "duration": 150,
+   "aod": "mov1",
+   "x": [
+    6.0,
+    12.0
+   ],
+   "y": [
+    36.0
+   ]
+  },
+  {
+   "op": "sweep",
+   "start": 1038.61,
+   "duration": 36.0,
+   "aod": "mov1",
+   "dx": [
+    0.0,
+    0.0
+   ],
+   "dy": [
+    -12.0
+   ]
+  },
+  {
+   "op": "aod_off",
+   "start": 1074.61,
+   "duration": 150,
+   "aod": "mov1"
+  },
+  {
+   "op": "measure",
+   "start": 1224.61,
+   "duration": 500
+  }
+ ]
+}

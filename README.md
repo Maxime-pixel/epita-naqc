@@ -1,59 +1,145 @@
 # naqc-eval
 
-Client for the EPITA neutral-atom compilation project. You send the schedule your compiler produced to
-the course server, which checks it against the hardware rules and returns two MIMIQ circuits: the
-ideal one, and the same circuit with the noise your schedule causes. You simulate both on your own
-machine and get an analysis of the schedule's speed and accuracy.
+Client for the EPITA neutral-atom compilation project. Your compiler turns a quantum circuit into a
+schedule: every operation of the course machine, timed. With this package you:
+
+- send the schedule to the course server, which checks it against the machine's rules and returns
+  two MIMIQ circuits: the ideal one, and the same circuit with the noise your schedule causes;
+- simulate both on your own machine and get an analysis of the schedule's speed and accuracy;
+- watch the schedule play out, as an animation;
+- enter the competition on the course's benchmark circuits.
+
+**Start with [examples/workflow.ipynb](examples/workflow.ipynb)**: it walks through the whole
+workflow on GHZ-4, from the circuit to the ranking, with a fixed schedule standing in for your
+compiler.
 
 ## Install
 
 ```sh
-pip install git+<repository URL>
+pip install git+https://github.com/Maxime-pixel/epita-naqc
 ```
 
-This installs `mimiqcircuits` and Exaqt, the local MIMIQ simulator.
+This installs `mimiqcircuits`, Exaqt (the local MIMIQ simulator) and atomdance (the animations).
+Exporting an animation as a video also needs [ffmpeg](https://ffmpeg.org).
 
-## Use
+Set `NAQC_TOKEN` to the personal token you received by email, or pass `token=` to every call. The
+client talks to the course server, https://naqc-lessons.qperfect.io; to use another, set
+`NAQC_SERVER` or pass `server=`.
+
+## The machine and the schedule format
+
+The course machine holds atoms in fixed traps, in three zones (storage, interaction, readout), and
+moves them with two AODs, `mov1` and `mov2`, that pick atoms up, carry them and set them down. A CZ
+pulse entangles the pairs sitting in the interaction zone's traps; rotations fire on any atom; the
+readout images the readout zone.
+
+- [docs/schedule-format.md](docs/schedule-format.md): the machine, and the JSON your compiler writes.
+- [docs/rules.md](docs/rules.md): what each of the three levels checks, the machine times and the
+  error codes.
+- [docs/noise.md](docs/noise.md): the noise your schedule is judged with.
+- [docs/examples/](docs/examples/): `bell.json`, a complete schedule to read alongside the format;
+  `bell_too_fast.json`, the same with moves too fast for level 3; `ghz4_slow.json`, a correct but
+  deliberately slow GHZ-4; `ghz4.pb`, the GHZ-4 circuit. `make_examples.py` writes the schedules,
+  with helpers you can borrow.
+
+## Check a schedule
 
 ```python
 import naqc_eval
 
-# The server checks the schedule and returns its circuits. Set NAQC_SERVER and NAQC_TOKEN (your
-# group's token) in the environment, or pass server= and token=.
-# The second argument is the level of checking, 1 to 3 (docs/rules.md).
+# The server checks the schedule and returns its circuits. The second argument is the level of
+# checking, 1 to 3 (docs/rules.md).
 try:
-    submission = naqc_eval.submit("schedule.json", 1)
+    submission = naqc_eval.submit("schedule.json", 2)
 except naqc_eval.ScheduleError as error:
-    print(error.messages)       # which hardware rule the schedule breaks
+    print(error.messages)       # which rule the schedule breaks, when, and what it involves
     raise
 
-# Samples the ideal circuit twice and the noisy circuit once, on this machine. A fixed seed makes
-# runs comparable when you change your compiler.
+# Computes the ideal distribution exactly from the state vector and samples the noisy circuit, on
+# this machine. A fixed seed makes runs comparable when you change your compiler.
 results = naqc_eval.simulate(submission, nsamples=2000, seed=1)
 
 # Prints the duration, where the time goes (moves, gates, readout), how parallel the gates and moves
 # are, how long qubits sit idle, which noise source costs the most, and the fidelity of the noisy
-# outcomes compared with the sampling floor.
+# outcomes against the sampling threshold, the fidelity a noiseless run reaches 99% of the time.
 naqc_eval.report(results)
 ```
 
 To use another simulator, pass `sampler=f` to `simulate`, where `f(circuit, nsamples, seed)` returns
 one bitstring per shot, bit 0 first.
 
-## Writing a schedule
+From the command line: `uv run python examples/check_schedule.py docs/examples/bell.json --level 2`.
 
-[docs/schedule-format.md](docs/schedule-format.md) describes the machine and the JSON your compiler
-writes, and [docs/examples/bell.json](docs/examples/bell.json) is a complete example.
-[docs/rules.md](docs/rules.md) lists what each level checks, the machine times and the error codes,
-and [docs/noise.md](docs/noise.md) the noise your schedule is judged with.
+## Watch a schedule
+
+`naqc_eval.animate` draws a schedule with [atomdance](https://pypi.org/project/atomdance/): the
+zones and traps, the atoms, the AODs carrying them, the gates and the readout, with a Gantt chart of
+every device.
+
+```python
+scene = naqc_eval.animate("docs/examples/ghz4_slow.json")
+viewer = scene.show()              # a window to play, pause and scrub; keep `viewer`, or it closes
+scene.seek(1113.7)                 # µs: the first CZ pulse
+scene.save_png("first_cz.png")     # the picture at the cursor
+scene.export_video("ghz4.mp4", duration=8260.0)    # the first 8260 µs, before the readout; needs ffmpeg
+```
+
+It replays the schedule on its own and checks nothing: it also draws a schedule the server would
+refuse, and the server's answer is the reference. `src/naqc_eval/animation.py` is a commented example
+of atomdance, to start from when you build your own views.
+
+## The competition
+
+The course server holds the benchmark circuits: `warmup` (what `docs/examples/bell.json` does, to try
+the competition before your compiler works), `bell`, `ghz4`, `ghz8` and `qft4`. Compile them and
+submit your schedules: the server keeps one entry per student and benchmark, your latest schedule,
+and ranks everyone's. Only schedules checked at level 2 or 3 take part: level 2 is required, level 3
+is the bonus.
+
+```python
+import naqc_eval
+
+circuits = naqc_eval.benchmarks()       # name -> Benchmark: its circuit, rankings, shots and seed
+
+# Checked like submit, then the server checks that its gates prepare the benchmark's state. It
+# replaces your entry for that benchmark, even if it does worse than the previous one.
+standing = naqc_eval.compete("warmup", "docs/examples/bell.json", 3)   # level 3: the bonus
+print(standing.entry, standing.rank)    # duration and fidelity, and the rank in each ranking
+
+naqc_eval.ranking("warmup", 2, by="duration")   # every entry, with its level; yours marked >
+naqc_eval.ranking("warmup", 3, by="fidelity")   # only the entries checked at level 3
+
+# Where a schedule would rank, without submitting it. Simulated with the competition's shots and
+# seed, your results give exactly the server's fidelity; preview simulates again otherwise.
+b = circuits["warmup"]
+results = naqc_eval.simulate(naqc_eval.submit("my_schedule.json", 3), nsamples=b.shots, seed=b.seed)
+naqc_eval.preview(results, "warmup")
+```
+
+Each benchmark has two rankings:
+
+- by **duration**: the shortest schedule wins;
+- by **fidelity**: the highest output fidelity wins, the Hellinger fidelity of the noisy shots
+  against the exact ideal distribution, as `report()` shows it, from a fixed number of shots and a
+  fixed seed. The largest benchmarks are ranked on duration only, since simulating them at every
+  upload would take too long.
+
+The level-2 ranking lists every entry, with the level it was checked at; the level-3 ranking only the
+entries checked at level 3, since a schedule valid at level 3 is valid at level 2.
+`src/naqc_eval/competition.py` gives the exact rules.
+
+From the command line: `examples/compete.py` lists the benchmarks, or submits a schedule and shows
+the rankings; `examples/check_schedule.py --benchmark <name>` previews a schedule's rank.
 
 ## Server contract
 
-`naqc_eval/client.py` documents the request and the response the server must follow.
+`src/naqc_eval/client.py` documents the request and the response of `submit`; naqc-server's
+`server.py` documents every route.
 
 ## Development
 
 ```sh
 uv sync
 uv run pytest -q
+uv run python docs/examples/make_examples.py     # after a change to the machine or the examples
 ```
