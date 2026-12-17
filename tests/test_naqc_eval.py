@@ -2,7 +2,6 @@ import base64
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import io
-from dataclasses import replace
 import json
 import threading
 
@@ -53,7 +52,7 @@ def server():
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
             body = self.rfile.read(int(self.headers["Content-Length"]))
-            ok = b"ok" in body and self.headers["Authorization"] == "Bearer t0k" and self.path.endswith("level=2")
+            ok = b"ok" in body and self.headers["Authorization"] == "Bearer t0k" and self.path == "/v1/evaluate"
             payload = ghz_response() if ok else {"messages": ["AOD rows cross"]}
             self.send_response(200 if ok else 422)
             self.end_headers()
@@ -70,11 +69,11 @@ def server():
                 payload = {"shots": 500, "seed": 4, "benchmarks": [
                     {"name": n, "description": n, "qubits": c.num_qubits(), "rankings": ["duration", "fidelity"],
                      "circuit": b64(c)} for n, c in (("ghz3", ghz3), ("other", other))]}
-            else:   # /v1/benchmarks/ghz3/ranking?level=2: faster and more faithful, yours, faster but worse
-                payload = {"benchmark": "ghz3", "level": 2, "by": "duration", "ranking": [
-                    {"rank": 1, "name": "bob", "you": False, "level": 2, "duration_us": 9, "fidelity": 0.1, "submitted": ""},
-                    {"rank": 2, "name": "ann", "you": False, "level": 3, "duration_us": 10, "fidelity": 0.99, "submitted": ""},
-                    {"rank": 3, "name": "me", "you": True, "level": 2, "duration_us": 20, "fidelity": 0.5, "submitted": ""}]}
+            else:   # /v1/benchmarks/ghz3/ranking: faster and more faithful, yours, faster but worse
+                payload = {"benchmark": "ghz3", "by": "duration", "ranking": [
+                    {"rank": 1, "name": "bob", "you": False, "duration_us": 9, "fidelity": 0.1, "submitted": ""},
+                    {"rank": 2, "name": "ann", "you": False, "duration_us": 10, "fidelity": 0.99, "submitted": ""},
+                    {"rank": 3, "name": "me", "you": True, "duration_us": 20, "fidelity": 0.5, "submitted": ""}]}
             self.send_response(200)
             self.end_headers()
             self.wfile.write(json.dumps(payload).encode())
@@ -89,14 +88,14 @@ def server():
 
 
 def test_submit_returns_circuits_and_timeline(server):
-    submission = naqc_eval.submit(b"ok schedule", 2, server=server, token="t0k")
+    submission = naqc_eval.submit(b"ok schedule", server=server, token="t0k")
     assert submission.ideal.num_qubits() == 3
     assert len(submission.timeline) == 6 and submission.timeline[2].end_us == 11.5
 
 
 def test_submit_raises_on_rejected_schedule(server):
     with pytest.raises(naqc_eval.ScheduleError) as error:
-        naqc_eval.submit(b"bad schedule", 2, server=server, token="t0k")
+        naqc_eval.submit(b"bad schedule", server=server, token="t0k")
     assert error.value.messages == ["AOD rows cross"]
 
 
@@ -143,21 +142,17 @@ def test_helpers():
 
 
 def test_preview_ranks_a_simulated_schedule_without_submitting(server):
-    submission = naqc_eval.submit(b"ok schedule", 2, server=server, token="t0k")
-    assert submission.level == 2
+    submission = naqc_eval.submit(b"ok schedule", server=server, token="t0k")
     results = naqc_eval.simulate(submission, nsamples=500, seed=4)     # the competition's shots and seed
     standing = naqc_eval.preview(results, "ghz3", server=server, token="t0k", show=False)
-    assert standing.entry == naqc_eval.Entry(2, 16, hellinger(results.ideal, results.noisy))
+    assert standing.entry == naqc_eval.Entry(16, hellinger(results.ideal, results.noisy))
     # 16 us: behind bob (9) and ann (10); fidelity about 0.85: behind ann (0.99), ahead of bob (0.1)
     assert standing.rank == {"duration": 3, "fidelity": 2} and standing.entries == 3
-    assert standing.previous == naqc_eval.Entry(2, 20, 0.5)          # yours, which it would replace
+    assert standing.previous == naqc_eval.Entry(20, 0.5)          # yours, which it would replace
     other_seed = naqc_eval.simulate(submission, nsamples=500, seed=5)  # simulated again with seed 4
     assert naqc_eval.preview(other_seed, "ghz3", server=server, token="t0k", show=False) == standing
     with pytest.raises(naqc_eval.ScheduleError, match="another state"):
         naqc_eval.preview(submission, "other", server=server, token="t0k", show=False)
-    level1 = naqc_eval.parse_response(ghz_response())                   # level unknown, then level 1
-    with pytest.raises(ValueError, match="level 2"):
-        naqc_eval.preview(replace(level1, level=1), "ghz3", server=server, token="t0k", show=False)
 
 
 def test_animate_follows_the_schedule():
@@ -202,3 +197,30 @@ def test_animate_follows_the_schedule():
     assert [tuple(drawn.get_atom_position(a._id)[:2]) for a in drawn.atoms()] == [(12.0, 78.0), (14.0, 78.0)]
     steps = replay(bell)
     assert [found["read"] for op, found in steps if op["op"] == "measure"] == [[0, 1]]
+
+
+def test_standings_gives_your_rank_in_every_ranking(monkeypatch):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from naqc_eval import competition
+
+    monkeypatch.setattr(competition, "benchmarks", lambda **_: {
+        "small": competition.Benchmark("", None, ("duration", "fidelity"), 500, 1),
+        "big": competition.Benchmark("", None, ("duration",), 500, 1)})
+    boards = {"small": [{"rank": 1, "you": False, "duration_us": 1.0, "fidelity": 0.9, "name": "a"},
+                        {"rank": 2, "you": True, "duration_us": 2.0, "fidelity": 0.8, "name": "me"}],
+              "big": [{"rank": 1, "you": False, "duration_us": 5.0, "fidelity": None, "name": "a"}]}
+    monkeypatch.setattr(competition, "ranking", lambda name, *a, **k: boards[name])
+    rows = naqc_eval.standings(show=False)
+    assert [(r["benchmark"], r["by"], r["rank"], r["entries"]) for r in rows] == [
+        ("small", "duration", 2, 2), ("small", "fidelity", 2, 2), ("big", "duration", None, 1)]
+
+
+def test_move_time():
+    """The values docs/rules.md quotes; the server's own test checks move_time against tweezersim."""
+    assert naqc_eval.move_time(3) == naqc_eval.move_time(0, -3) == 60.202
+    assert naqc_eval.move_time(18) == 109.394 and naqc_eval.move_time(110) == 330.0
+    assert naqc_eval.move_time(-6, 42) == naqc_eval.move_time(42)          # the larger axis sets the time
+    assert naqc_eval.move_time([3, -1], [0]) == naqc_eval.move_time(3)     # a sweep: its farthest tone
+    assert naqc_eval.move_time(0, 0) == 0.0

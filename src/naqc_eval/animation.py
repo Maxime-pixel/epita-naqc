@@ -194,7 +194,11 @@ def animate(schedule):
 
     scene.show() opens it in a window; scene.seek(µs) and scene.save_png(path) give a picture.
     """
-    from atomdance import Anchor, Gantt, Scene, Timeline
+    try:
+        from atomdance import Anchor, Gantt, Scene, Timeline
+    except ImportError as e:
+        raise ImportError('animate needs atomdance, an optional dependency: '
+                          'pip install "naqc-eval[animation] @ git+https://github.com/Maxime-pixel/epita-naqc"') from e
 
     if not isinstance(schedule, dict):
         schedule = json.loads(_read(schedule))

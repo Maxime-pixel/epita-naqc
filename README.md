@@ -19,7 +19,14 @@ compiler.
 pip install git+https://github.com/Maxime-pixel/epita-naqc
 ```
 
-This installs `mimiqcircuits`, Exaqt (the local MIMIQ simulator) and atomdance (the animations).
+This installs `mimiqcircuits`, Exaqt (the local MIMIQ simulator) and matplotlib (the ranking
+charts). The animations need atomdance, an optional dependency that does not install everywhere
+(on Windows, notably):
+
+```sh
+pip install "naqc-eval[animation] @ git+https://github.com/Maxime-pixel/epita-naqc"
+```
+
 Exporting an animation as a video also needs [ffmpeg](https://ffmpeg.org).
 
 Set `NAQC_TOKEN` to the personal token you received by email, or pass `token=` to every call. The
@@ -34,11 +41,11 @@ pulse entangles the pairs sitting in the interaction zone's traps; rotations fir
 readout images the readout zone.
 
 - [docs/schedule-format.md](docs/schedule-format.md): the machine, and the JSON your compiler writes.
-- [docs/rules.md](docs/rules.md): what each of the three levels checks, the machine times and the
-  error codes.
+- [docs/rules.md](docs/rules.md): every rule the server checks, the machine times and the error
+  codes.
 - [docs/noise.md](docs/noise.md): the noise your schedule is judged with.
 - [docs/examples/](docs/examples/): `bell.json`, a complete schedule to read alongside the format;
-  `bell_too_fast.json`, the same with moves too fast for level 3; `ghz4_slow.json`, a correct but
+  `bell_too_fast.json`, the same with moves too fast, which the server refuses; `ghz4_slow.json`, a correct but
   deliberately slow GHZ-4; `ghz4.pb`, the GHZ-4 circuit. `make_examples.py` writes the schedules,
   with helpers you can borrow.
 
@@ -47,10 +54,9 @@ readout images the readout zone.
 ```python
 import naqc_eval
 
-# The server checks the schedule and returns its circuits. The second argument is the level of
-# checking, 1 to 3 (docs/rules.md).
+# The server checks the schedule against every rule (docs/rules.md) and returns its circuits.
 try:
-    submission = naqc_eval.submit("schedule.json", 2)
+    submission = naqc_eval.submit("schedule.json")
 except naqc_eval.ScheduleError as error:
     print(error.messages)       # which rule the schedule breaks, when, and what it involves
     raise
@@ -68,7 +74,21 @@ naqc_eval.report(results)
 To use another simulator, pass `sampler=f` to `simulate`, where `f(circuit, nsamples, seed)` returns
 one bitstring per shot, bit 0 first.
 
-From the command line: `uv run python examples/check_schedule.py docs/examples/bell.json --level 2`.
+From the command line: `uv run python examples/check_schedule.py docs/examples/bell.json`.
+
+## Time your moves
+
+Of all the machine times, a move's is the hard one to compute: it depends on the distance through a
+speed cap and a jerk cap. `naqc_eval.move_time(dx, dy)` gives it, the shortest duration the server
+accepts for a `move` or `sweep` with those fields, so that you can focus on the compilation:
+
+```python
+naqc_eval.move_time(3, 0)                # 60.202 µs: 3 µm along x
+naqc_eval.move_time([3, -1], [42])       # a sweep: one displacement per tone
+naqc_eval.move_time(x1 - x0, y1 - y0)    # from (x0, y0) to (x1, y1)
+```
+
+[docs/rules.md](docs/rules.md) gives the formula behind it.
 
 ## Watch a schedule
 
@@ -94,8 +114,7 @@ The course server holds the benchmark circuits: `warmup` (what `docs/examples/be
 the competition before your compiler works), then 18 circuits after MQT Bench's, from a Bell pair to
 Grover search; `naqc_eval.benchmarks()` lists them. Compile them and
 submit your schedules: the server keeps one entry per student and benchmark, your latest schedule,
-and ranks everyone's. Only schedules checked at level 2 or 3 take part: level 2 is required, level 3
-is the bonus.
+and ranks everyone's.
 
 ```python
 import naqc_eval
@@ -104,16 +123,18 @@ circuits = naqc_eval.benchmarks()       # name -> Benchmark: its circuit, rankin
 
 # Checked like submit, then the server checks that its gates prepare the benchmark's state. It
 # replaces your entry for that benchmark, even if it does worse than the previous one.
-standing = naqc_eval.compete("warmup", "docs/examples/bell.json", 3)   # level 3: the bonus
+standing = naqc_eval.compete("warmup", "docs/examples/bell.json")
 print(standing.entry, standing.rank)    # duration and fidelity, and the rank in each ranking
 
-naqc_eval.ranking("warmup", 2, by="duration")   # every entry, with its level; yours marked >
-naqc_eval.ranking("warmup", 3, by="fidelity")   # only the entries checked at level 3
+naqc_eval.ranking("warmup", by="duration")      # every entry, best first; yours marked >
+naqc_eval.ranking("warmup", by="fidelity")
+naqc_eval.ranking("warmup", plot=True)          # drawn: one bar per entry, yours in blue
+naqc_eval.standings()                           # your rank in every benchmark, printed and drawn
 
 # Where a schedule would rank, without submitting it. Simulated with the competition's shots and
 # seed, your results give exactly the server's fidelity; preview simulates again otherwise.
 b = circuits["warmup"]
-results = naqc_eval.simulate(naqc_eval.submit("my_schedule.json", 3), nsamples=b.shots, seed=b.seed)
+results = naqc_eval.simulate(naqc_eval.submit("my_schedule.json"), nsamples=b.shots, seed=b.seed)
 naqc_eval.preview(results, "warmup")
 ```
 
@@ -125,8 +146,6 @@ Each benchmark has two rankings:
   fixed seed. The largest benchmarks are ranked on duration only, since simulating them at every
   upload would take too long.
 
-The level-2 ranking lists every entry, with the level it was checked at; the level-3 ranking only the
-entries checked at level 3, since a schedule valid at level 3 is valid at level 2.
 `src/naqc_eval/competition.py` gives the exact rules.
 
 From the command line: `examples/compete.py` lists the benchmarks, or submits a schedule and shows

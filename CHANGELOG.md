@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.2.0 (2026-12-17)
+
+- **One validation instead of three levels.** The server checks every schedule against one set of
+  rules (`docs/rules.md`): the former level 2's, plus the jerk cap on moves; rotations fire
+  anywhere. `submit`, `compete`, `ranking`, `standings` and `preview` take no level, and
+  `Submission` and `Entry` have no `level` field: `submit(path)`, `ranking(benchmark, by)`. The
+  competition has one ranking per benchmark and criterion.
+- `move_time(dx, dy)`: the shortest duration the server accepts for a move or sweep, to time moves
+  without computing them. `docs/rules.md` explains it: d is the largest displacement along x or y,
+  not the diagonal. The examples are timed with it.
+- `docs/schedule-format.md`: `aod_off` sets atoms down into traps only; handing them to the other
+  AOD's spots breaks the 2 µm spot separation.
+- `standings`: your rank in every benchmark's rankings, printed and drawn with matplotlib;
+  `ranking(..., plot=True)` draws a ranking, your entry highlighted. matplotlib is a dependency.
+- atomdance is optional, `pip install "naqc-eval[animation]"`: it does not install everywhere.
+  `examples/workflow.ipynb` leaves the animation commented out, with the instructions.
+- A schedule may have up to 500 operations, instead of 200.
+
 ## v0.1.1 (2026-12-15)
 
 - The README points to `naqc_eval.benchmarks()` for the list of benchmarks.

@@ -83,7 +83,7 @@
   {
    "op": "sweep",
    "start": 151.0,
-   "duration": 60.22,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0
@@ -94,8 +94,8 @@
   },
   {
    "op": "sweep",
-   "start": 211.22,
-   "duration": 145.11,
+   "start": 211.202,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -106,8 +106,8 @@
   },
   {
    "op": "sweep",
-   "start": 356.33,
-   "duration": 60.22,
+   "start": 356.296,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0
@@ -118,13 +118,13 @@
   },
   {
    "op": "aod_off",
-   "start": 416.55,
+   "start": 416.498,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "aod_on",
-   "start": 566.55,
+   "start": 566.498,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -136,8 +136,8 @@
   },
   {
    "op": "sweep",
-   "start": 716.55,
-   "duration": 60.22,
+   "start": 716.498,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0
@@ -148,8 +148,8 @@
   },
   {
    "op": "sweep",
-   "start": 776.77,
-   "duration": 145.11,
+   "start": 776.7,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -160,8 +160,8 @@
   },
   {
    "op": "sweep",
-   "start": 921.88,
-   "duration": 41.76,
+   "start": 921.794,
+   "duration": 41.742,
    "aod": "mov1",
    "dx": [
     -1.0
@@ -172,18 +172,18 @@
   },
   {
    "op": "aod_off",
-   "start": 963.64,
+   "start": 963.536,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "cz",
-   "start": 1113.64,
+   "start": 1113.536,
    "duration": 0.36
   },
   {
    "op": "aod_on",
-   "start": 1114.0,
+   "start": 1113.896,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -195,8 +195,8 @@
   },
   {
    "op": "sweep",
-   "start": 1264.0,
-   "duration": 60.22,
+   "start": 1263.896,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0
@@ -207,8 +207,8 @@
   },
   {
    "op": "sweep",
-   "start": 1324.22,
-   "duration": 145.11,
+   "start": 1324.098,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -219,8 +219,8 @@
   },
   {
    "op": "sweep",
-   "start": 1469.33,
-   "duration": 60.22,
+   "start": 1469.192,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0
@@ -231,13 +231,13 @@
   },
   {
    "op": "aod_off",
-   "start": 1529.55,
+   "start": 1529.394,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "aod_on",
-   "start": 1679.55,
+   "start": 1679.394,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -249,8 +249,8 @@
   },
   {
    "op": "sweep",
-   "start": 1829.55,
-   "duration": 41.76,
+   "start": 1829.394,
+   "duration": 41.742,
    "aod": "mov1",
    "dx": [
     1.0
@@ -261,8 +261,8 @@
   },
   {
    "op": "sweep",
-   "start": 1871.31,
-   "duration": 145.11,
+   "start": 1871.136,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -273,8 +273,8 @@
   },
   {
    "op": "sweep",
-   "start": 2016.42,
-   "duration": 60.22,
+   "start": 2016.23,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0
@@ -285,13 +285,13 @@
   },
   {
    "op": "aod_off",
-   "start": 2076.64,
+   "start": 2076.432,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "rz",
-   "start": 2226.64,
+   "start": 2226.432,
    "duration": 0.5,
    "sites": [
     [
@@ -303,7 +303,7 @@
   },
   {
    "op": "ry",
-   "start": 2227.14,
+   "start": 2226.932,
    "duration": 0.25,
    "sites": [
     [
@@ -315,7 +315,7 @@
   },
   {
    "op": "aod_on",
-   "start": 2227.39,
+   "start": 2227.182,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -327,8 +327,8 @@
   },
   {
    "op": "sweep",
-   "start": 2377.39,
-   "duration": 60.22,
+   "start": 2377.182,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0
@@ -339,8 +339,8 @@
   },
   {
    "op": "sweep",
-   "start": 2437.61,
-   "duration": 145.11,
+   "start": 2437.384,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -351,8 +351,8 @@
   },
   {
    "op": "sweep",
-   "start": 2582.72,
-   "duration": 60.22,
+   "start": 2582.478,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0
@@ -363,13 +363,13 @@
   },
   {
    "op": "aod_off",
-   "start": 2642.94,
+   "start": 2642.68,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "aod_on",
-   "start": 2792.94,
+   "start": 2792.68,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -381,8 +381,8 @@
   },
   {
    "op": "sweep",
-   "start": 2942.94,
-   "duration": 60.22,
+   "start": 2942.68,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0
@@ -393,8 +393,8 @@
   },
   {
    "op": "sweep",
-   "start": 3003.16,
-   "duration": 145.11,
+   "start": 3002.882,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -405,8 +405,8 @@
   },
   {
    "op": "sweep",
-   "start": 3148.27,
-   "duration": 41.76,
+   "start": 3147.976,
+   "duration": 41.742,
    "aod": "mov1",
    "dx": [
     -1.0
@@ -417,18 +417,18 @@
   },
   {
    "op": "aod_off",
-   "start": 3190.03,
+   "start": 3189.718,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "cz",
-   "start": 3340.03,
+   "start": 3339.718,
    "duration": 0.36
   },
   {
    "op": "aod_on",
-   "start": 3340.39,
+   "start": 3340.078,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -440,8 +440,8 @@
   },
   {
    "op": "sweep",
-   "start": 3490.39,
-   "duration": 60.22,
+   "start": 3490.078,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0
@@ -452,8 +452,8 @@
   },
   {
    "op": "sweep",
-   "start": 3550.61,
-   "duration": 145.11,
+   "start": 3550.28,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -464,8 +464,8 @@
   },
   {
    "op": "sweep",
-   "start": 3695.72,
-   "duration": 60.22,
+   "start": 3695.374,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0
@@ -476,13 +476,13 @@
   },
   {
    "op": "aod_off",
-   "start": 3755.94,
+   "start": 3755.576,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "aod_on",
-   "start": 3905.94,
+   "start": 3905.576,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -494,8 +494,8 @@
   },
   {
    "op": "sweep",
-   "start": 4055.94,
-   "duration": 41.76,
+   "start": 4055.576,
+   "duration": 41.742,
    "aod": "mov1",
    "dx": [
     1.0
@@ -506,8 +506,8 @@
   },
   {
    "op": "sweep",
-   "start": 4097.7,
-   "duration": 145.11,
+   "start": 4097.318,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -518,8 +518,8 @@
   },
   {
    "op": "sweep",
-   "start": 4242.81,
-   "duration": 60.22,
+   "start": 4242.412,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0
@@ -530,13 +530,13 @@
   },
   {
    "op": "aod_off",
-   "start": 4303.03,
+   "start": 4302.614,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "rz",
-   "start": 4453.03,
+   "start": 4452.614,
    "duration": 0.5,
    "sites": [
     [
@@ -548,7 +548,7 @@
   },
   {
    "op": "ry",
-   "start": 4453.53,
+   "start": 4453.114,
    "duration": 0.25,
    "sites": [
     [
@@ -560,7 +560,7 @@
   },
   {
    "op": "aod_on",
-   "start": 4453.78,
+   "start": 4453.364,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -572,8 +572,8 @@
   },
   {
    "op": "sweep",
-   "start": 4603.78,
-   "duration": 60.22,
+   "start": 4603.364,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0
@@ -584,8 +584,8 @@
   },
   {
    "op": "sweep",
-   "start": 4664.0,
-   "duration": 145.11,
+   "start": 4663.566,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -596,8 +596,8 @@
   },
   {
    "op": "sweep",
-   "start": 4809.11,
-   "duration": 60.22,
+   "start": 4808.66,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0
@@ -608,13 +608,13 @@
   },
   {
    "op": "aod_off",
-   "start": 4869.33,
+   "start": 4868.862,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "aod_on",
-   "start": 5019.33,
+   "start": 5018.862,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -626,8 +626,8 @@
   },
   {
    "op": "sweep",
-   "start": 5169.33,
-   "duration": 60.22,
+   "start": 5168.862,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0
@@ -638,8 +638,8 @@
   },
   {
    "op": "sweep",
-   "start": 5229.55,
-   "duration": 145.11,
+   "start": 5229.064,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -650,8 +650,8 @@
   },
   {
    "op": "sweep",
-   "start": 5374.66,
-   "duration": 41.76,
+   "start": 5374.158,
+   "duration": 41.742,
    "aod": "mov1",
    "dx": [
     -1.0
@@ -662,18 +662,18 @@
   },
   {
    "op": "aod_off",
-   "start": 5416.42,
+   "start": 5415.9,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "cz",
-   "start": 5566.42,
+   "start": 5565.9,
    "duration": 0.36
   },
   {
    "op": "aod_on",
-   "start": 5566.78,
+   "start": 5566.26,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -685,8 +685,8 @@
   },
   {
    "op": "sweep",
-   "start": 5716.78,
-   "duration": 60.22,
+   "start": 5716.26,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0
@@ -697,8 +697,8 @@
   },
   {
    "op": "sweep",
-   "start": 5777.0,
-   "duration": 145.11,
+   "start": 5776.462,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -709,8 +709,8 @@
   },
   {
    "op": "sweep",
-   "start": 5922.11,
-   "duration": 60.22,
+   "start": 5921.556,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0
@@ -721,13 +721,13 @@
   },
   {
    "op": "aod_off",
-   "start": 5982.33,
+   "start": 5981.758,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "aod_on",
-   "start": 6132.33,
+   "start": 6131.758,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -739,8 +739,8 @@
   },
   {
    "op": "sweep",
-   "start": 6282.33,
-   "duration": 41.76,
+   "start": 6281.758,
+   "duration": 41.742,
    "aod": "mov1",
    "dx": [
     1.0
@@ -751,8 +751,8 @@
   },
   {
    "op": "sweep",
-   "start": 6324.09,
-   "duration": 145.11,
+   "start": 6323.5,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0
@@ -763,8 +763,8 @@
   },
   {
    "op": "sweep",
-   "start": 6469.2,
-   "duration": 60.22,
+   "start": 6468.594,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0
@@ -775,13 +775,13 @@
   },
   {
    "op": "aod_off",
-   "start": 6529.42,
+   "start": 6528.796,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "rz",
-   "start": 6679.42,
+   "start": 6678.796,
    "duration": 0.5,
    "sites": [
     [
@@ -793,7 +793,7 @@
   },
   {
    "op": "ry",
-   "start": 6679.92,
+   "start": 6679.296,
    "duration": 0.25,
    "sites": [
     [
@@ -805,7 +805,7 @@
   },
   {
    "op": "aod_on",
-   "start": 6680.17,
+   "start": 6679.546,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -817,8 +817,8 @@
   },
   {
    "op": "sweep",
-   "start": 6830.17,
-   "duration": 95.58,
+   "start": 6829.546,
+   "duration": 95.564,
    "aod": "mov1",
    "dx": [
     0.0
@@ -829,13 +829,13 @@
   },
   {
    "op": "aod_off",
-   "start": 6925.75,
+   "start": 6925.11,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "aod_on",
-   "start": 7075.75,
+   "start": 7075.11,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -847,8 +847,8 @@
   },
   {
    "op": "sweep",
-   "start": 7225.75,
-   "duration": 95.58,
+   "start": 7225.11,
+   "duration": 95.564,
    "aod": "mov1",
    "dx": [
     0.0
@@ -859,13 +859,13 @@
   },
   {
    "op": "aod_off",
-   "start": 7321.33,
+   "start": 7320.674,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "aod_on",
-   "start": 7471.33,
+   "start": 7470.674,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -877,8 +877,8 @@
   },
   {
    "op": "sweep",
-   "start": 7621.33,
-   "duration": 95.58,
+   "start": 7620.674,
+   "duration": 95.564,
    "aod": "mov1",
    "dx": [
     0.0
@@ -889,13 +889,13 @@
   },
   {
    "op": "aod_off",
-   "start": 7716.91,
+   "start": 7716.238,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "aod_on",
-   "start": 7866.91,
+   "start": 7866.238,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -907,8 +907,8 @@
   },
   {
    "op": "sweep",
-   "start": 8016.91,
-   "duration": 95.58,
+   "start": 8016.238,
+   "duration": 95.564,
    "aod": "mov1",
    "dx": [
     0.0
@@ -919,13 +919,13 @@
   },
   {
    "op": "aod_off",
-   "start": 8112.49,
+   "start": 8111.802,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "measure",
-   "start": 8262.49,
+   "start": 8261.802,
    "duration": 500
   }
  ]

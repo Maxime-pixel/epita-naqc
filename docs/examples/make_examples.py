@@ -7,31 +7,25 @@ carries them between the storage columns to an interaction slot, and sets them d
 traps for the CZ pulse. At the end, mov1 carries the atoms down to the readout traps.
 
 bell.json carries both atoms of a pair together. ghz4_slow.json is correct but slow on purpose:
-it does everything one atom at a time, which leaves a compiler plenty to win.
+it does everything one atom at a time, which leaves a compiler plenty to win. Both time every move
+with naqc_eval.move_time. bell_too_fast.json is bell.json timed with the speed cap alone: the server
+refuses its moves for breaking the jerk cap.
 """
 
 import json
 import math
+
+import naqc_eval
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-J = 12 * 110 / 200**3            # level 3's jerk cap, um/us^3
 X, ROW = [6.0 + 6 * i for i in range(8)], 36.0   # storage columns, and the row the qubits start on
 SLOT_ROW, READ_ROW = 78.0, 24.0  # the interaction row used, the readout row read
 
 
-def move_time(d):
-    """The minimum time of a move over d um at level 3 (speed and jerk caps), rounded up."""
-    return math.ceil(max(3 * d, (12 * d / J) ** (1 / 3)) * 100) / 100 + 0.01 if d else 0.0
-
-
-def speed_only(d):
-    """The minimum time at levels 1 and 2 (speed cap only): too fast for level 3's jerk cap."""
-    return 3 * d
-
-
 class Schedule:
-    def __init__(self, num_qubits, timing=move_time):
+    def __init__(self, num_qubits, timing=naqc_eval.move_time):
+        """timing(dx, dy): the duration of each move; by default the shortest the server accepts."""
         self.ops, self.t, self.timing = [], 0.0, timing
         self.placement = [[q, 0] for q in range(num_qubits)]
         self.tones = None        # mov1's [x tones, y tones] while on
@@ -61,8 +55,7 @@ class Schedule:
         """Sweep mov1's tones to x tones xs and its y tone to y, in one straight move."""
         dx = [b - a for a, b in zip(self.tones[0], xs)]
         dy = y - self.tones[1]
-        d = max(math.hypot(a, dy) for a in dx)
-        self.step(round(self.timing(d), 6), ("sweep", {"aod": "mov1", "dx": dx, "dy": [dy]}))
+        self.step(self.timing(dx, dy), ("sweep", {"aod": "mov1", "dx": dx, "dy": [dy]}))
         self.tones = [list(xs), y]
 
     def cz(self, a, b):
@@ -117,7 +110,12 @@ class Schedule:
         (HERE / f"{name}.json").write_text(json.dumps(schedule, indent=1) + "\n")
 
 
-def bell(timing):
+def speed_cap_only(dx, dy):
+    """3 d us, d the largest displacement: the speed cap alone, too fast for the jerk cap."""
+    return 3 * max(abs(v) for v in [*dx, dy])
+
+
+def bell(timing=naqc_eval.move_time):
     """warmup: RX(pi/2) on both qubits, then a CZ."""
     s = Schedule(2, timing)
     s.rotate("rx", math.pi / 2, [0, 1])
@@ -139,6 +137,6 @@ def ghz4():
 
 
 if __name__ == "__main__":
-    bell(move_time).write("bell")
-    bell(speed_only).write("bell_too_fast")
+    bell().write("bell")
+    bell(speed_cap_only).write("bell_too_fast")
     ghz4().write("ghz4_slow")
