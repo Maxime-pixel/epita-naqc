@@ -1,6 +1,6 @@
 [project]
 name = "naqc-eval"
-version = "0.1.1"
+version = "0.2.0"
 description = "Validate neutral-atom schedules on the course server, simulate them locally and analyse the result"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -11,11 +11,15 @@ dependencies = [
     "mimiqcircuits==0.32.0",
     "mimiq-exaqt==0.6.0",
     "numpy",
-    "atomdance>=1.0.2",
+    "matplotlib",
 ]
 
+[project.optional-dependencies]
+# animate() only. Optional: atomdance does not install everywhere (Windows, notably).
+animation = ["atomdance>=1.0.2"]
+
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "atomdance>=1.0.2"]
 
 [build-system]
 requires = ["hatchling"]

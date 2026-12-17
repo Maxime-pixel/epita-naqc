@@ -2,8 +2,8 @@
 
 A schedule is the output of your compiler: every operation the machine performs, each with the
 instant it starts and how long it takes. It is a JSON file, and `naqc_eval.submit` sends it to the
-course server, which replays it on the course machine and checks every rule of the level you ask
-for ([rules.md](rules.md)).
+course server, which replays it on the course machine and checks every rule
+([rules.md](rules.md)).
 
 [examples/bell.json](examples/bell.json) is a complete, valid schedule: two qubits rotated, entangled
 and read out. Read it alongside this page. [examples/make_examples.py](examples/make_examples.py)
@@ -42,7 +42,7 @@ zone uses the same eight columns, x = 6, 12, ..., 48.
 - `placement[q]` is the storage trap qubit `q` starts in, as `[x index, y index]` into the storage
   columns and rows: `[1, 0]` is the trap at (12, 36). Choosing it is part of your compiler's job.
   Before your schedule starts, the server loads one atom per qubit; that time does not count.
-- `ops` is the list of operations (only the first one is shown here), at most 200. Each has `op`,
+- `ops` is the list of operations (only the first one is shown here), at most 500. Each has `op`,
   `start` (µs from the start of your schedule) and `duration` (µs), plus the fields of its kind below.
 
 ## Operations
@@ -50,7 +50,7 @@ zone uses the same eight columns, x = 6, 12, ..., 48.
 | `op` | Fields | What it does |
 |---|---|---|
 | `aod_on` | `aod`, `x`, `y` | Ramps a moving AOD on with these tones. Each spot picks up the atom in the trap under it, if any. |
-| `aod_off` | `aod` | Ramps it off. Each atom it carries drops into an empty trap under it, else onto a lit spot of the other moving AOD; with neither, it is lost. |
+| `aod_off` | `aod` | Ramps it off. Each atom it carries drops into an empty trap under it; with none, it is lost. |
 | `add_tone` | `aod`, `axis` (`"x"` or `"y"`), `at` (a position or a list) | Adds tones, and with them rows or columns of spots, which pick up the atoms in the traps under them. |
 | `drop_tone` | `aod`, `axis`, `index` (an index or a list) | Drops tones, setting down every atom on their rows or columns as `aod_off` does. |
 | `move` | `aod`, `dx`, `dy` | Moves all the spots of a moving AOD together, by (dx, dy), with the atoms they carry. |
@@ -61,6 +61,13 @@ zone uses the same eight columns, x = 6, 12, ..., 48.
 
 `index` counts an AOD's tones on that axis in ascending order, from 0, as they stand just before the
 drop: with x tones 6, 12, index 1 drops the column at x = 12.
+
+For `move` and `sweep` you give only the duration T: the machine sets the trajectory. Every spot
+starts and stops at rest, at the same times, along the same S-shaped curve: a spot moving by Δ is at
+x₀ + Δ·(3s² − 2s³) at time start + s·T (0 ≤ s ≤ 1). Its speed peaks mid-move at 1.5·Δ/T, its
+acceleration goes from +6Δ/T² to −6Δ/T², and its jerk (the rate of change of the acceleration) is
+12Δ/T³ throughout. The spot that travels farthest is the fastest. `naqc_eval.move_time(dx, dy)` gives
+the shortest T the server accepts ([rules.md](rules.md)): use it to time every move.
 
 ## Timing rules
 
@@ -78,18 +85,19 @@ empty traps. The example carries its two qubits from storage to an interaction s
 
 ```json
 [
-  {"op": "aod_on",  "start": 0.25,   "duration": 150,    "aod": "mov1", "x": [6, 12], "y": [36]},
-  {"op": "sweep",   "start": 150.25, "duration": 60.22,  "aod": "mov1", "dx": [3, 3],  "dy": [0]},
-  {"op": "sweep",   "start": 210.47, "duration": 145.11, "aod": "mov1", "dx": [0, 0],  "dy": [42]},
-  {"op": "sweep",   "start": 355.58, "duration": 60.22,  "aod": "mov1", "dx": [3, -1], "dy": [0]},
-  {"op": "aod_off", "start": 415.8,  "duration": 150,    "aod": "mov1"}
+  {"op": "aod_on",  "start": 0.25,    "duration": 150,     "aod": "mov1", "x": [6, 12], "y": [36]},
+  {"op": "sweep",   "start": 150.25,  "duration": 60.202,  "aod": "mov1", "dx": [3, 3],  "dy": [0]},
+  {"op": "sweep",   "start": 210.452, "duration": 145.094, "aod": "mov1", "dx": [0, 0],  "dy": [42]},
+  {"op": "sweep",   "start": 355.546, "duration": 60.202,  "aod": "mov1", "dx": [3, -1], "dy": [0]},
+  {"op": "aod_off", "start": 415.748, "duration": 150,     "aod": "mov1"}
 ]
 ```
 
 `mov1` turns on over the traps (6, 36) and (12, 36) and picks up both qubits. It steps 3 µm right,
 between the storage columns, so that it passes no other atom on its way up; climbs to the interaction
 row y = 78; brings the two atoms side by side over the slot's traps (12, 78) and (14, 78); and turns
-off, setting them down there for the `cz` pulse.
+off, setting them down there for the `cz` pulse. Each sweep lasts `naqc_eval.move_time` of its `dx`
+and `dy`: 60.202 µs for the 3 µm steps, 145.094 µs for the 42 µm climb.
 
 Every lit spot picks up the atom under it: turn an AOD on only over the atoms you mean to carry.
 

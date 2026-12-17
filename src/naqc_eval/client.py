@@ -5,10 +5,10 @@ the ideal one (the gates and measurements the schedule performs) and the noisy o
 with the noise channels the schedule causes: gate errors, atom loss during moves and idle time,
 dephasing, state preparation and readout errors).
 
-The schedule is the JSON file described in docs/schedule-format.md, and the level is how strictly
-it is checked (docs/rules.md).
+The schedule is the JSON file described in docs/schedule-format.md; docs/rules.md lists the rules it
+is checked against.
 
-Server contract (POST <server>/v1/evaluate?level=<1|2|3>, body = the schedule file as is):
+Server contract (POST <server>/v1/evaluate, body = the schedule file as is):
 
     200 {"messages": [str],
          "ideal_circuit": "<base64 MIMIQ protobuf>",
@@ -22,7 +22,7 @@ global CZ pulse lists its pairs back to back in qubits.
 """
 
 import base64
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 import io
 import json
 import os
@@ -60,39 +60,30 @@ class Action:
 
 @dataclass
 class Submission:
-    """What the server returns for a valid schedule, and the level it was checked at (None when
-    unknown, as from parse_response)."""
+    """What the server returns for a valid schedule."""
 
     ideal: mc.Circuit
     noisy: mc.Circuit
     timeline: list[Action]
     messages: list[str] = field(default_factory=list)
-    level: int | None = None
 
 
 DEFAULT_SERVER = "https://naqc-lessons.qperfect.io"   # the course server
 
 
-def submit(schedule, level=1, *, server=None, token=None, timeout=120):
+def submit(schedule, *, server=None, token=None, timeout=120):
     """Validate a schedule on the course server and return its ideal and noisy circuits.
 
-    schedule is a path to the schedule file, or its JSON content as str or bytes; level (1, 2 or 3) is
-    how strictly the server checks it, as docs/rules.md describes. server defaults to the
+    schedule is a path to the schedule file, or its JSON content as str or bytes; the server checks
+    it against every rule of docs/rules.md. server defaults to the
     NAQC_SERVER environment variable, else the course server, and token to NAQC_TOKEN (the personal token you received by
     email). Raises ScheduleError when the schedule breaks a hardware rule.
     """
-    _check_level(level)
-    body = _call("POST", f"/v1/evaluate?level={level}", _read(schedule), server, token, timeout)
-    return replace(parse_response(body), level=level)
+    return parse_response(_call("POST", "/v1/evaluate", _read(schedule), server, token, timeout))
 
 
 class ServerError(Exception):
     """The server could not answer the request: a wrong address, token or benchmark name."""
-
-
-def _check_level(level):
-    if level not in (1, 2, 3):
-        raise ValueError(f"level must be 1, 2 or 3, got {level!r}")
 
 
 def _call(method, path, body, server, token, timeout):

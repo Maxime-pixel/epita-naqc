@@ -44,7 +44,7 @@
   {
    "op": "sweep",
    "start": 150.25,
-   "duration": 60.22,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0,
@@ -56,8 +56,8 @@
   },
   {
    "op": "sweep",
-   "start": 210.47,
-   "duration": 145.11,
+   "start": 210.452,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0,
@@ -69,8 +69,8 @@
   },
   {
    "op": "sweep",
-   "start": 355.58,
-   "duration": 60.22,
+   "start": 355.546,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     3.0,
@@ -82,18 +82,18 @@
   },
   {
    "op": "aod_off",
-   "start": 415.8,
+   "start": 415.748,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "cz",
-   "start": 565.8,
+   "start": 565.748,
    "duration": 0.36
   },
   {
    "op": "aod_on",
-   "start": 566.16,
+   "start": 566.108,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -106,8 +106,8 @@
   },
   {
    "op": "sweep",
-   "start": 716.16,
-   "duration": 60.22,
+   "start": 716.108,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0,
@@ -119,8 +119,8 @@
   },
   {
    "op": "sweep",
-   "start": 776.38,
-   "duration": 145.11,
+   "start": 776.31,
+   "duration": 145.094,
    "aod": "mov1",
    "dx": [
     0.0,
@@ -132,8 +132,8 @@
   },
   {
    "op": "sweep",
-   "start": 921.49,
-   "duration": 60.22,
+   "start": 921.404,
+   "duration": 60.202,
    "aod": "mov1",
    "dx": [
     -3.0,
@@ -145,13 +145,13 @@
   },
   {
    "op": "aod_off",
-   "start": 981.71,
+   "start": 981.606,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "aod_on",
-   "start": 1131.71,
+   "start": 1131.606,
    "duration": 150,
    "aod": "mov1",
    "x": [
@@ -164,8 +164,8 @@
   },
   {
    "op": "sweep",
-   "start": 1281.71,
-   "duration": 95.58,
+   "start": 1281.606,
+   "duration": 95.564,
    "aod": "mov1",
    "dx": [
     0.0,
@@ -177,13 +177,13 @@
   },
   {
    "op": "aod_off",
-   "start": 1377.29,
+   "start": 1377.17,
    "duration": 150,
    "aod": "mov1"
   },
   {
    "op": "measure",
-   "start": 1527.29,
+   "start": 1527.17,
    "duration": 500
   }
  ]
