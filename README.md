@@ -30,8 +30,7 @@ pip install "naqc-eval[animation] @ git+https://github.com/Maxime-pixel/epita-na
 Exporting an animation as a video also needs [ffmpeg](https://ffmpeg.org).
 
 Set `NAQC_TOKEN` to the personal token you received by email, or pass `token=` to every call. The
-client talks to the course server, https://naqc-lessons.qperfect.io; to use another, set
-`NAQC_SERVER` or pass `server=`.
+client talks to the course server, https://naqc-lessons.qperfect.io.
 
 ## The machine and the schedule format
 
@@ -46,8 +45,10 @@ readout images the readout zone.
 - [docs/noise.md](docs/noise.md): the noise your schedule is judged with.
 - [docs/examples/](docs/examples/): `bell.json`, a complete schedule to read alongside the format;
   `bell_too_fast.json`, the same with moves too fast, which the server refuses; `ghz4_slow.json`, a correct but
-  deliberately slow GHZ-4; `ghz4.pb`, the GHZ-4 circuit. `make_examples.py` writes the schedules,
+  deliberately slow GHZ-4. `make_examples.py` writes the schedules,
   with helpers you can borrow.
+- [docs/benchmarks/](docs/benchmarks/): the 19 circuits of the competition as `.pb` files, the provided
+  test cases of the grading, with a table of what each one is.
 
 ## Check a schedule
 
@@ -84,7 +85,7 @@ use its two functions below, and write the one missing step yourself.
 ```python
 import mimiqcircuits as mc
 
-circuit = mc.Circuit.loadproto("docs/examples/ghz4.pb")
+circuit = mc.Circuit.loadproto("docs/benchmarks/ghz4.pb")
 
 # Given: any gate (H, Toffoli, SWAP, QFT...) into GateU, an arbitrary single-qubit gate, and GateCX.
 circuit = mc.decompose(circuit)
@@ -133,16 +134,19 @@ of atomdance, to start from when you build your own views.
 
 ## The competition
 
-The course server holds the benchmark circuits: `warmup` (what `docs/examples/bell.json` does, to try
-the competition before your compiler works), then 18 circuits after MQT Bench's, from a Bell pair to
-Grover search; `naqc_eval.benchmarks()` lists them. Compile them and
-submit your schedules: the server keeps one entry per student and benchmark, your latest schedule,
-and ranks everyone's.
+The benchmark circuits are in [docs/benchmarks/](docs/benchmarks/), one `.pb` file each, with a table
+of what each one is: `warmup` (what `docs/examples/bell.json` does, to try the competition before
+your compiler works), then 18 circuits after MQT Bench's, from a Bell pair to Grover search. Load
+them from there. `naqc_eval.benchmarks()` gives the same circuits from the server, with how each is
+ranked and the shots and seed of the fidelity ranking. Compile them and submit your schedules: the
+server keeps one entry per student and benchmark, your latest schedule, and ranks everyone's.
 
 ```python
+import mimiqcircuits as mc
 import naqc_eval
 
-circuits = naqc_eval.benchmarks()       # name -> Benchmark: its circuit, rankings, shots and seed
+circuit = mc.Circuit.loadproto("docs/benchmarks/qft4.pb")   # one benchmark, from its file
+info = naqc_eval.benchmarks()           # name -> Benchmark: its circuit, rankings, shots and seed
 
 # Checked like submit, then the server checks that its gates prepare the benchmark's state. It
 # replaces your entry for that benchmark, even if it does worse than the previous one.

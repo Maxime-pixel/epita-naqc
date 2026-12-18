@@ -75,9 +75,8 @@ def submit(schedule, *, server=None, token=None, timeout=120):
     """Validate a schedule on the course server and return its ideal and noisy circuits.
 
     schedule is a path to the schedule file, or its JSON content as str or bytes; the server checks
-    it against every rule of docs/rules.md. server defaults to the
-    NAQC_SERVER environment variable, else the course server, and token to NAQC_TOKEN (the personal token you received by
-    email). Raises ScheduleError when the schedule breaks a hardware rule.
+    it against every rule of docs/rules.md. token defaults to NAQC_TOKEN, the
+    personal token you received by email. Raises ScheduleError when the schedule breaks a hardware rule.
     """
     return parse_response(_call("POST", "/v1/evaluate", _read(schedule), server, token, timeout))
 

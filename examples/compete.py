@@ -3,8 +3,8 @@
     uv run python examples/compete.py                                        lists the benchmarks
     uv run python examples/compete.py warmup docs/examples/bell.json    submits it for warmup
 
-The server address comes from --server, else NAQC_SERVER, else the course server; your
-personal token, received by email, from --token, else NAQC_TOKEN.
+The script talks to the course server; your personal token, received by email, comes from
+--token, else NAQC_TOKEN.
 """
 
 import argparse
