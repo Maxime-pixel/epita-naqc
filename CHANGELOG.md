@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.2 (2026-12-18)
+
+- `docs/benchmarks/`: the 19 competition circuits as `.pb` files, with a table of what each one is.
+  The README and the workflow notebook load circuits from there; `docs/examples/ghz4.pb`, the same
+  file, is gone.
+- The documentation no longer mentions `NAQC_SERVER`: the course server is the default, and only
+  `NAQC_TOKEN` needs setting.
+
 ## v0.2.1 (2026-12-18)
 
 - README and workflow notebook: how to decompose a circuit with mimiqcircuits (`decompose`, then

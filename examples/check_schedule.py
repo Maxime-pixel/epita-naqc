@@ -4,8 +4,8 @@
     uv run python examples/check_schedule.py docs/examples/bell_too_fast.json        refused: moves too fast
     uv run python examples/check_schedule.py docs/examples/bell.json --benchmark warmup
 
-The server address comes from --server, else NAQC_SERVER, else the course server; your
-personal token, received by email, from --token, else NAQC_TOKEN.
+The script talks to the course server; your personal token, received by email, comes from
+--token, else NAQC_TOKEN.
 """
 
 import argparse
