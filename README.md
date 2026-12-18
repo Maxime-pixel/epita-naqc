@@ -76,6 +76,29 @@ one bitstring per shot, bit 0 first.
 
 From the command line: `uv run python examples/check_schedule.py docs/examples/bell.json`.
 
+## Decompose a circuit
+
+The machine runs `rx`, `ry`, `rz` and `cz` only. mimiqcircuits already does most of the rewriting:
+use its two functions below, and write the one missing step yourself.
+
+```python
+import mimiqcircuits as mc
+
+circuit = mc.Circuit.loadproto("docs/examples/ghz4.pb")
+
+# Given: any gate (H, Toffoli, SWAP, QFT...) into GateU, an arbitrary single-qubit gate, and GateCX.
+circuit = mc.decompose(circuit)
+
+# Given: each GateU into RZ · RY · RZ. CX gates and measurements are left as they are.
+circuit = mc.decompose(circuit, mc.RuleBasis(mc.ZYZRewrite()))
+
+# Your part: replace each GateCX by a GateCZ and single-qubit rotations (rx, ry, rz).
+```
+
+Check your rewriting on small circuits: global phases do not matter, relative phases do. The result
+is correct but long. Every rotation costs time and error, so simplifying it (merging consecutive
+rotations, cancelling the ones that undo each other) is part of the work.
+
 ## Time your moves
 
 Of all the machine times, a move's is the hard one to compute: it depends on the distance through a
