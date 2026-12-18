@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.1 (2026-12-18)
+
+- README and workflow notebook: how to decompose a circuit with mimiqcircuits (`decompose`, then
+  `ZYZRewrite`); replacing CX by CZ and rotations is left to the students.
+
 ## v0.2.0 (2026-12-17)
 
 - **One validation instead of three levels.** The server checks every schedule against one set of
